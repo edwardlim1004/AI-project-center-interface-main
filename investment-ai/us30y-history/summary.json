@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-08T08:24:38.791432+00:00",
+  "generated_at_utc": "2026-12-09T07:47:37.424527+00:00",
   "series": "US Treasury 30 YR Par Yield",
   "source": {
     "name": "U.S. Treasury daily par yield curve (30 YR), 1990-present fallback",
@@ -17,10 +17,10 @@
     5.8
   ],
   "current": {
-    "date": "2026-12-07",
-    "yield": 5.37,
+    "date": "2026-12-08",
+    "yield": 5.38,
     "previous_yield": 5.37,
-    "daily_change_bp": 0.0,
+    "daily_change_bp": 1.0,
     "regime": {
       "code": "WATCH",
       "label": "5.00–5.40% 대기구간",
@@ -28,11 +28,11 @@
     },
     "highest_threshold_crossed": null,
     "next_threshold": 5.4,
-    "distance_to_next_bp": 3.0,
+    "distance_to_next_bp": 2.0,
     "below_5pct": false
   },
   "historical_position": {
-    "full_history_percentile": 65.1,
+    "full_history_percentile": 65.2,
     "post_2006_percentile": 99.4,
     "last_20y_percentile": 99.4,
     "full_history_min": 0.99,
