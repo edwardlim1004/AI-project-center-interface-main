@@ -6,6 +6,7 @@ import sys
 import urllib.parse
 import urllib.request
 from email.message import EmailMessage
+from html import escape
 from pathlib import Path
 try:
     from scripts.validate_delivery import validate
@@ -41,6 +42,32 @@ def make_message(item, sender, recipient):
         "이 메일은 결재 요청입니다. 링크 클릭이나 메일 수신만으로 승인·결제되지 않습니다.",
         "금전 지급, 자동 입찰, 운영 배포는 사용자 별도 명시 승인 필요."
     ]))
+    # HTML buttons are navigation only; actual approval requires authenticated GitHub review.
+    title=escape(item["title"])
+    task=escape(item["task_id"])
+    summary=escape(item["summary"])
+    limits=escape(item["limitations"])
+    result=escape(item["result_url"],quote=True)
+    ci=escape(item["ci_url"],quote=True)
+    approval=escape(item["approval_url"],quote=True)
+    sha=escape(item["commit_sha"])
+    html=f"""<html><body style="font-family:Arial,sans-serif;color:#18293e;background:#f3f6fb;padding:22px">
+      <div style="max-width:630px;margin:auto;background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:25px">
+        <div style="font-size:12px;font-weight:bold;color:#147b76">EDWARD AI HQ · PROJECT REVIEW</div>
+        <h2 style="margin:14px 0">{task} — {title}</h2>
+        <p><strong>독립 검토:</strong> {escape(item["author_ai"])} → {escape(item["reviewer_ai"])}</p>
+        <p><strong>결과 요약:</strong> {summary}</p>
+        <p><strong>미확인·주의:</strong> {limits}</p>
+        <p><a href="{result}">📄 Drive 최종 결과물 확인</a> &nbsp; <a href="{ci}">✅ 검증 결과 보기</a></p>
+        <p style="font-size:12px;color:#59677c">고정 결과 SHA: {sha}</p>
+        <div style="background:#f2f6ff;padding:14px;border-radius:8px">
+           <p style="margin-top:0"><strong>승인 · 수정 요청 · 반려</strong></p>
+           <p style="font-size:13px">아래 버튼을 누르면 로그인된 GitHub 검토 화면으로 이동합니다. 거기서 Approve, Request changes 또는 Comment를 선택하고 제출해야 결정이 기록됩니다.</p>
+           <a href="{approval}" style="display:inline-block;padding:11px 17px;border-radius:7px;color:#fff;background:#1555a0;text-decoration:none;font-weight:bold">프로젝트 결재 화면 열기</a>
+        </div>
+        <p style="font-size:12px;color:#8a3e1a">버튼 클릭만으로 승인되지 않습니다. 업무 결재와 금전 결제는 별개이며, 입찰·송금·배포는 자동 실행되지 않습니다.</p>
+      </div></body></html>"""
+    msg.add_alternative(html,subtype="html")
     return msg
 
 def main(paths):
