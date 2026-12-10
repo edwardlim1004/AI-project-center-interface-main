@@ -33,7 +33,7 @@ class TestDelivery(unittest.TestCase):
         self.assertTrue(msg.is_multipart())
         html=msg.get_body(preferencelist=("html",)).get_content()
         self.assertIn("프로젝트 결재 화면 열기",html)
-        self.assertIn("Appro ve".replace(" ",""),html)
+        self.assertIn("/hq approve AUCTION-053",html)
         self.assertIn("버튼 클릭만으로 승인되지 않습니다",html)
         self.assertIn(example()["approval_url"],html)
     def test_html_escapes_untrusted_title(self):
