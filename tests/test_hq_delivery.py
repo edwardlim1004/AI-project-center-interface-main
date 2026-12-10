@@ -28,5 +28,19 @@ class TestDelivery(unittest.TestCase):
         text=make_message(example(),"edwardlim1004@gmail.com","edwardlim1004@gmail.com").get_content()
         self.assertIn("결재 요청",text)
         self.assertIn("링크 클릭",text)
+    def test_html_approval_panel_is_navigation_only(self):
+        msg=make_message(example(),"edwardlim1004@gmail.com","edwardlim1004@gmail.com")
+        self.assertTrue(msg.is_multipart())
+        html=msg.get_body(preferencelist=("html",)).get_content()
+        self.assertIn("프로젝트 결재 화면 열기",html)
+        self.assertIn("Appro ve".replace(" ",""),html)
+        self.assertIn("버튼 클릭만으로 승인되지 않습니다",html)
+        self.assertIn(example()["approval_url"],html)
+    def test_html_escapes_untrusted_title(self):
+        d=example();d["title"]="<script>alert(1)</script>"
+        msg=make_message(d,"edwardlim1004@gmail.com","edwardlim1004@gmail.com")
+        html=msg.get_body(preferencelist=("html",)).get_content()
+        self.assertNotIn("<script>",html)
+        self.assertIn("&lt;script&gt;",html)
 
 if __name__=="__main__":unittest.main()
