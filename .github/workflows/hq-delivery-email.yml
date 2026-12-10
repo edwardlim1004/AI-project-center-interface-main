@@ -26,7 +26,8 @@ jobs:
           python-version: '3.11'
       - name: Syntax check
         run: |
-          python -m py_compile scripts/validate_delivery.py scripts/send_delivery_mail.py\n          python -m unittest discover -s tests -p 'test_hq_delivery.py' -v
+          python -m py_compile scripts/validate_delivery.py scripts/send_delivery_mail.py
+          python -m unittest discover -s tests -p 'test_hq_delivery.py' -v
       - name: Validate existing delivery manifests (offline only)
         run: |
           python - <<'PY'
