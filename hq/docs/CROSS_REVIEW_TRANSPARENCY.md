@@ -41,4 +41,4 @@
 - [기존 사용자 테스트 메일](https://mail.google.com/mail/u/?authuser=edwardlim1004%40gmail.com#all/1a2623a12b7485f9) — 연결된 Gmail 계정에서만 열람 가능
 
 ## 시연 화면
-`hq/demo/index.html` : 로컬 HTML 데모, 실제 PR 링크와 가상 평가 데이터를 엄격히 구분한다. 모든 브라우저 측 변경은 샘플 데이터에 한정되며 실제 GitHub/Drive/메일을 쓰지 않는다.
+`Edward_AI_HQ_Demo_v02.html` : 대화로 전달하는 독립 로컬 HTML 시연 파일 (현재 GitHub 저장소에 업로드되지 않음). 실제 PR 링크와 가상 평가 데이터를 엄격히 구분한다. 브라우저 측 변경은 샘플 데이터에 한정되며 실제 GitHub/Drive/메일을 쓰지 않는다.
