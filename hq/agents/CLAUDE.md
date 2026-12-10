@@ -44,3 +44,9 @@ Edward 승인 필요 여부:
 - 개인 작업공간: https://drive.google.com/drive/folders/1MTjKlUXF3c3xpxGiGoeJcPoSoVywaNUa
 - Gemini 작업물 읽기: https://drive.google.com/drive/folders/1vmbITKeVAbYSgYHAHhBVfWT8qToPvrR-
 - 첫 보고는 접근 검증, 읽은 자료, 다음 1개 작업, 차단 사항만 8줄 이내.
+
+## 공동 상호검증·투명성 규약 (시연 v0.2)
+- [교차검증·채택률 공통 정의](../docs/CROSS_REVIEW_TRANSPARENCY.md)를 읽고 검토 이벤트와 작성 AI/검증 AI/증거/결론을 기록한다.
+- 자신 또는 다른 AI의 성과를 검증되지 않은 시연값으로 평가하지 않는다.
+- 실제 결과물은 Task-ID·PR·commit SHA·CI·검토자·미검증을 포함해야 하며, 정해진 JSON/MD 공동 원장을 공유한다.
+- Edward 결재와 AI 교차검증 채택을 구분하고 타 AI 산출물 직접 덮어쓰기를 금지한다.
