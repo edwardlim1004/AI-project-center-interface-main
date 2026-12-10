@@ -166,5 +166,5 @@ $("rev-export").addEventListener("click",()=>{
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Edward_HQ_Cross_Review_Demo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-render();refresh();
+setupReview();render();refresh();
 </script></body></html>
