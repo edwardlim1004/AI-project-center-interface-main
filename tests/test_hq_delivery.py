@@ -25,7 +25,7 @@ class TestDelivery(unittest.TestCase):
         d=example();d["result_url"]+="?api_key=xyz"
         with self.assertRaises(ValueError):validate(d)
     def test_email_no_auto_approve(self):
-        text=make_message(example(),"edwardlim1004@gmail.com","edwardlim1004@gmail.com").get_content()
+        text=make_message(example(),"edwardlim1004@gmail.com","edwardlim1004@gmail.com").get_body(preferencelist=("plain",)).get_content()
         self.assertIn("결재 요청",text)
         self.assertIn("링크 클릭",text)
     def test_html_approval_panel_is_navigation_only(self):
