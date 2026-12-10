@@ -36,7 +36,10 @@ def make_message(item, sender, recipient):
         "산출물: "+item["result_url"],
         "PR: "+item["pull_request_url"],
         "CI: "+item["ci_url"],
-        "검토 링크: "+item["approval_url"],
+        "결재 링크: "+item["approval_url"],
+        "결재 명령: /hq approve "+item["task_id"]+" "+item["commit_sha"],
+        "수정 요청 명령: /hq revise "+item["task_id"]+" "+item["commit_sha"],
+        "반려 명령: /hq reject "+item["task_id"]+" "+item["commit_sha"],
         "결과 고정 SHA: "+item["commit_sha"],
         "",
         "이 메일은 결재 요청입니다. 링크 클릭이나 메일 수신만으로 승인·결제되지 않습니다.",
@@ -62,9 +65,10 @@ def make_message(item, sender, recipient):
         <p style="font-size:12px;color:#59677c">고정 결과 SHA: {sha}</p>
         <div style="background:#f2f6ff;padding:14px;border-radius:8px">
            <p style="margin-top:0"><strong>승인 · 수정 요청 · 반려</strong></p>
-           <p style="font-size:13px">아래 버튼을 누르면 로그인된 GitHub 검토 화면으로 이동합니다. 거기서 Approve, Request changes 또는 Comment를 선택하고 제출해야 결정이 기록됩니다.</p>
+           <p style="font-size:13px">아래 버튼을 눌러 로그인된 GitHub PR의 댓글란에서 아래 명령 중 하나를 입력하고 제출하세요. 프로젝트 작성자 본인도 댓글로 결재할 수 있으며, 계정·Task ID·고정 SHA 검증 후 기록됩니다.</p>
            <a href="{approval}" style="display:inline-block;padding:11px 17px;border-radius:7px;color:#fff;background:#1555a0;text-decoration:none;font-weight:bold">프로젝트 결재 화면 열기</a>
         </div>
+        <p style="font:12px monospace;background:#f7f8fb;padding:9px;overflow-wrap:anywhere">/hq approve {task} {sha}<br>/hq revise {task} {sha}<br>/hq reject {task} {sha}</p>
         <p style="font-size:12px;color:#8a3e1a">버튼 클릭만으로 승인되지 않습니다. 업무 결재와 금전 결제는 별개이며, 입찰·송금·배포는 자동 실행되지 않습니다.</p>
       </div></body></html>"""
     msg.add_alternative(html,subtype="html")
