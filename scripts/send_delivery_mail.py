@@ -7,7 +7,10 @@ import urllib.parse
 import urllib.request
 from email.message import EmailMessage
 from pathlib import Path
-from validate_delivery import validate
+try:
+    from scripts.validate_delivery import validate
+except ModuleNotFoundError:
+    from validate_delivery import validate
 
 def post(url,data,bearer=None):
     b=json.dumps(data).encode() if bearer else urllib.parse.urlencode(data).encode()
