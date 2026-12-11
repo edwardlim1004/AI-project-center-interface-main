@@ -33,6 +33,22 @@ class TestReview(unittest.TestCase):
   self.assertEqual(pub["results"]["Claude"]["mean_score"],90.0)
   self.assertNotIn("authenticated_reviewer",str(pub))
   self.assertNotIn("ChatGPT",str(pub["results"]["Claude"]))
+ def test_artifact_scoped_review_allowed(self):
+  x=event(author="Claude",reviewer="Gemini")
+  x["helpers"]=["Gemini"]
+  x["artifact_contributors"]=["Claude","ChatGPT"]
+  x["contributor_provenance_verified"]=True
+  self.assertEqual(validate(x),90)
+ def test_all_three_contributors_no_internal_independent_score(self):
+  for reviewer in ("Claude","Gemini","ChatGPT"):
+   x=event(author="Claude",reviewer=reviewer)
+   x["artifact_contributors"]=["Claude","Gemini","ChatGPT"]
+   x["contributor_provenance_verified"]=True
+   with self.assertRaises(ValueError):validate(x)
+ def test_unverified_contributor_scope_rejected(self):
+  x=event(author="Claude",reviewer="Gemini")
+  x["artifact_contributors"]=["Claude"]
+  with self.assertRaises(ValueError):validate(x)
  def test_invalid_score(self):
   x=event();x["scores"]["goal"]=26
   with self.assertRaises(ValueError):validate(x)
