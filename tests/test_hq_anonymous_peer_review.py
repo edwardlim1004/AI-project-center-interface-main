@@ -31,7 +31,7 @@ class TestReview(unittest.TestCase):
   e[-1]=event(reviewer="ChatGPT")
   _,pub=compile_reports(e)
   self.assertEqual(pub["results"]["Claude"]["mean_score"],90.0)
-  self.assertNotIn("Gemini",str(pub))
+  self.assertNotIn("authenticated_reviewer",str(pub))
   self.assertNotIn("ChatGPT",str(pub["results"]["Claude"]))
  def test_invalid_score(self):
   x=event();x["scores"]["goal"]=26
