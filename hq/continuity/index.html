@@ -27,7 +27,7 @@
 <div class="actions"><button id="prepare">인수인계 기록 생성</button><button id="undo" class="secondary">시연 초기화</button></div>
 <div id="pending" class="callout" hidden></div>
 </section></div>
-<section class="panel"><div class="mini"><h2>AI별 업무 역할 · 성과 검증 현황</h2><span class="onlydemo">능력점수 미측정</span></div>
+<section class="panel"><div class="mini"><h2>AI별 업무 역할 · 성과 검증 현황</h2><span class="onlydemo">능력점수 미측정 / 익명 채점 비공개</span></div>
 <div class="agents" id="agents"></div>
 <p class="muted">표시되는 적합 분야는 업무 배분 계획입니다. 실제 능력 순위·채택률·처리시간은 검증된 이벤트가 누적되기 전까지 N/A입니다.</p>
 </section>
@@ -46,23 +46,19 @@
 <div class="actions"><button id="export">공동 작업 인계 JSON 저장</button><button id="copy" class="secondary">AI 공통 지시문 복사</button></div>
 <p class="muted">기록은 현재 페이지의 브라우저 메모리에서만 유지됩니다. 공유되려면 내려받은 패킷을 승인된 GitHub/Drive 작업 원장에 업로드해야 합니다. 자동 공유·API 실행은 구현되지 않았습니다.</p>
 </section>
-<section class="panel" id="learning"><div class="mini"><h2>교차검증 → 개선 학습 루프</h2><span class="source">투명성·시연 이벤트</span></div>
-<p class="muted">AI마다 고유 전문업무를 유지합니다. 다른 모델이 증거를 검토하고, 반복 오류·수정·검증 결과가 다음 업무 배정 판단 자료로 축적됩니다. 원본 모델 가중치가 자동 학습되는 것은 아닙니다.</p>
-<div class="split"><div>
-<label for="rev-task">검증 대상 업무</label><select id="rev-task" class="select"></select>
-<label for="rev-author">작성 AI</label><select id="rev-author" class="select"><option>ChatGPT</option><option>Claude</option><option>Gemini</option></select>
-<label for="rev-reviewer">독립 검증 AI</label><select id="rev-reviewer" class="select"><option>Gemini</option><option>ChatGPT</option><option>Claude</option></select>
-<label for="rev-status">검증 결과</label><select id="rev-status" class="select"><option value="pass">독립 검증 통과</option><option value="revise">수정 요청</option><option value="reject">반려</option></select>
-<label for="rev-complexity">업무 난이도</label><select id="rev-complexity" class="select"><option value="1">기본</option><option value="2">중간</option><option value="3">고난도</option></select>
-<label for="rev-minutes">작업 소요시간(분, 실제 확인 시 입력)</label><input class="select" id="rev-minutes" type="number" min="1" step="1" placeholder="미측정은 비워두세요">
-<label for="rev-evidence">검증 근거 URL (GitHub PR/CI)</label><input class="select" id="rev-evidence" type="url" placeholder="https://github.com/...">
-<label for="rev-note">검증 의견·개선 과제</label><input class="select" id="rev-note" type="text" maxlength="320" placeholder="발견한 오류와 다음 작업 시 주의점">
-<div class="actions"><button id="rev-add">시연 검증 기록 추가</button><button class="secondary" id="rev-clear">시연 기록 초기화</button></div>
-</div><div><h2>AI별 검증 성과 (기록 기준)</h2><div id="rev-scores"></div>
-<p class="notice">비교 점수는 최소 독립 검증 5건 이후에만 제시합니다. 난이도별 결과와 작업 종류가 다르면 비교가 제한됩니다. 실제 연동 전 모든 기록은 시연 이벤트이며 진짜 AI 순위가 아닙니다.</p>
-<h2 style="margin-top:20px">반복 오류 · 개선 방향</h2><div id="rev-insights" class="ledger">검증 기록을 추가하면 개선 피드백이 여기에 표시됩니다.</div></div></div>
-<div class="actions"><button class="secondary" id="rev-export">교차검증 공유 JSON 저장</button></div>
-</section>
+<section class="panel" id="learning">
+ <div class="mini"><h2>기술 협업 · 공개 피드백</h2><span class="source">점수 평가와 완전 분리</span></div>
+ <p class="muted">1차 V1을 고정한 이후 다른 AI가 자유롭게 도움과 기술 피드백을 남길 수 있습니다. 점수와 익명 평가자 신원은 여기에 입력하지 않습니다. 이 화면은 실제 Drive에 자동 저장되지 않는 로컬 시연입니다.</p>
+ <div class="split"><div>
+  <label for="rev-task">피드백 대상</label><select id="rev-task" class="select"></select>
+  <label for="rev-author">기술 피드백 작성 AI</label><select id="rev-author" class="select"><option>ChatGPT</option><option>Claude</option><option>Gemini</option></select>
+  <label for="rev-evidence">공개 PR·테스트 근거 URL</label><input id="rev-evidence" class="select" type="url" placeholder="https://github.com/edwardlim1004/...">
+  <label for="rev-note">기술 피드백 및 개선사항</label><input id="rev-note" class="select" type="text" maxlength="320" placeholder="재현 가능한 문제와 개선 방법">
+  <div class="actions"><button id="rev-add">기술 피드백 기록</button><button id="rev-clear" class="secondary">로컬 기록 초기화</button></div>
+ </div><div><h2>공개 기술 협력 이력</h2><div id="rev-insights" class="ledger">기록 없음</div>
+ <div class="notice">채점은 이 화면에서 처리하지 않습니다. 자기 채점 금지, 평가자 익명·원점수 분리, 평가자 본인 확인은 별도 서버에서 강제해야 합니다. 실제 인증 서버는 미연결입니다.</div></div></div>
+ <div class="actions"><button id="rev-export" class="secondary">공개 기술 피드백 JSON 저장</button></div>
+ </section>
 <div class="foot">© Edward AI HQ · 안전한 샌드박스 시연. 이 화면은 Google Drive/PR/결재 상태를 변경하지 않으며, AI 3개 계정의 사용량을 알 수 없습니다.</div>
 </main>
 <script>
@@ -129,41 +125,25 @@ setupReview();
 
 let reviews=[];
 function renderReview(){
-  const holder=$("rev-scores");
-  holder.innerHTML=Object.keys(agents).map(a=>{
-     const items=reviews.filter(v=>v.author===a);
-     const passed=items.filter(v=>v.result==="pass").length;
-     const requested=items.filter(v=>v.result!=="pass").length;
-     const scored=items.length>=5;
-     const mean=items.filter(v=>v.duration!==null);
-     const avg=mean.length?Math.round(mean.reduce((s,v)=>s+v.duration,0)/mean.length):null;
-     const warning=items.length?"<small>시연 기록 "+items.length+"건 · 통과 "+passed+" · 수정/반려 "+requested+" · 시간 "+(avg===null?"N/A":avg+"분")+"</small>":"<small>검증 이력 없음</small>";
-     return "<div style='padding:12px;border-bottom:1px solid #e8eef7'><div class='mini'><b>"+a+"</b><strong>"+(scored?Math.round(100*passed/items.length)+"%":"N/A")+"</strong></div><div class='bar'><span style='width:"+(scored?Math.round(100*passed/items.length):0)+"%'></span></div><div class='muted'>"+warning+"</div></div>";
-  }).join("");
-  $("rev-insights").textContent=reviews.length?reviews.slice(-8).reverse().map(v=>v.author+" → "+v.reviewer+" ["+v.task+" / "+(v.result==="pass"?"통과":"개선 필요")+"] "+v.note+" | "+v.at).join("\n\n"):"독립 검증 이력이 없습니다. 기록을 추가하면 주의해야 할 반복 오류와 피드백을 공유할 수 있습니다.";
+ $("rev-insights").textContent=reviews.length?reviews.map(v=>v.task+" / "+v.contributor+" · "+v.note+" | "+v.evidence).join("\n\n"):"기술 피드백 기록 없음";
 }
 function setupReview(){
  $("rev-task").innerHTML=tasks.map(t=>"<option value='"+t.id+"'>"+t.id+" — "+esc(t.title)+"</option>").join("");
  renderReview();
 }
 $("rev-add").addEventListener("click",()=>{
- const author=$("rev-author").value,reviewer=$("rev-reviewer").value;
- if(author===reviewer)return alert("작성자와 검증자가 같을 수 없습니다.");
- const evidence=$("rev-evidence").value.trim();
- const note=$("rev-note").value.trim();
- if(!note||!evidence)return alert("검증 의견과 근거 URL을 입력해야 합니다.");
- let u;try{u=new URL(evidence)}catch(e){return alert("유효한 근거 URL을 입력하세요.")}
- if(u.protocol!=="https:"||u.hostname!=="github.com"||!u.pathname.startsWith("/edwardlim1004/")||u.search||u.hash)return alert("검증 가능한 소유 GitHub URL만 허용합니다.");
- const minutes=$("rev-minutes").value.trim(),duration=minutes===""?null:Number(minutes);
- if(duration!==null&&(!Number.isFinite(duration)||duration<1||duration>100000))return alert("소요시간을 확인하세요.");
- reviews.push({task:$("rev-task").value,author,reviewer,result:$("rev-status").value,difficulty:Number($("rev-complexity").value),duration,evidence,note,at:new Date().toISOString(),source:"MANUAL_DEMO_EVENT",verified:false});
- renderReview();
- $("rev-note").value="";$("rev-evidence").value="";
+ const evidence=$("rev-evidence").value.trim(),note=$("rev-note").value.trim();
+ let u;try{u=new URL(evidence)}catch(e){return alert("유효한 공개 GitHub URL을 입력하세요.")}
+ if(u.protocol!=="https:"||u.hostname!=="github.com"||!u.pathname.startsWith("/edwardlim1004/")||u.username||u.password)return alert("소유 GitHub의 공개 근거 URL만 허용됩니다.");
+ if(note.length<10)return alert("재현 가능한 기술 피드백을 10자 이상 입력하세요.");
+ reviews.push({task:$("rev-task").value,contributor:$("rev-author").value,evidence,note,source:"UNVERIFIED_LOCAL_TECH_FEEDBACK",score:null});
+ $("rev-note").value="";$("rev-evidence").value="";renderReview();
 });
-$("rev-clear").addEventListener("click",()=>{if(confirm("시연 검증 기록을 초기화할까요?")){reviews=[];renderReview()}});
+$("rev-clear").addEventListener("click",()=>{reviews=[];renderReview()});
 $("rev-export").addEventListener("click",()=>{
- const payload={schema:"EdwardCrossReviewV1",source:"SIMULATION_NOT_OFFICIAL",generated:new Date().toISOString(),events:reviews,score_eligibility:{min_independent_reviews:5},notes:"This is not actual AI performance, approval or model training."};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Edward_HQ_Cross_Review_Demo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const payload={schema:"EdwardPublicTechnicalFeedbackV1",classification:"TEAM_PUBLIC_TECH",source:"LOCAL_DEMO_UNVERIFIED",score_record_count:0,events:reviews};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Edward_HQ_Technical_Feedback_Demo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
 setupReview();render();refresh();
