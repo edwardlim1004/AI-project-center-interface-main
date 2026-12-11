@@ -19,7 +19,8 @@ class TestReview(unittest.TestCase):
  def test_private_real_names(self):
   owner,public=compile_reports([event()])
   self.assertEqual(owner["verified_reviews"][0]["reviewer"],"Gemini")
-  self.assertNotIn("authenticated_reviewer",str(public))\n  self.assertNotIn("reviewed_at",str(public))
+  self.assertNotIn("authenticated_reviewer",str(public))
+  self.assertNotIn("reviewed_at",str(public))
  def test_small_counts_hidden(self):
   _,public=compile_reports([event()])
   self.assertIsNone(public["results"]["Claude"]["mean_score"])
