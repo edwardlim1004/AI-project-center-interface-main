@@ -7,6 +7,12 @@ def event(author="Claude",reviewer="Gemini"):
 class TestReview(unittest.TestCase):
  def test_no_self_score(self):
   with self.assertRaises(ValueError):validate(event(reviewer="Claude"))
+ def test_helper_cannot_score_contributed_output(self):
+  x=event(author="Claude",reviewer="Gemini");x["helpers"]=["Gemini"]
+  with self.assertRaises(ValueError):validate(x)
+ def test_open_collaboration_not_restricted(self):
+  x=event(author="Claude",reviewer="ChatGPT");x["helpers"]=["Gemini"]
+  self.assertEqual(validate(x),90)
  def test_reject_unverified(self):
   e=event();e["identity_verified"]=False
   with self.assertRaises(ValueError):validate(e)
