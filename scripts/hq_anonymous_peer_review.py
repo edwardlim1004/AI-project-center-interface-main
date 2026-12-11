@@ -20,6 +20,12 @@ def validate(event):
     reviewer=event["authenticated_reviewer"]
     if author not in AGENTS or reviewer not in AGENTS or author==reviewer:
         raise ValueError("self-review or unknown AI")
+    # A helper involved in producing the result is not an independent scorer.
+    helpers=event.get("helpers",[])
+    if not isinstance(helpers,list) or any(h not in AGENTS for h in helpers):
+        raise ValueError("invalid helper list")
+    if reviewer in helpers:
+        raise ValueError("helper cannot score their contributed deliverable")
     if event.get("identity_verified") is not True:
         raise ValueError("reviewer identity not verified by trusted submitter")
     scores=event["scores"]
