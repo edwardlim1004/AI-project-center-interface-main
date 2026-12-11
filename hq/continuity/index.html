@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edward AI HQ | Continuity Command Center</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:#f4f7fc;color:#172b4d}*{box-sizing:border-box}body{margin:0}a{color:#175bb7}button,select,input{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:20px}.top{background:linear-gradient(115deg,#17365c,#105c75);color:white}.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.top h1{margin:5px 0;font-size:24px}.top p{margin:3px 0;color:#cce5f1;font-size:13px}.chip{border:1px solid #c4dddf;color:#18766f;background:#eafaf6;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}.warning{background:#fff4d9;color:#965900;border-color:#f5dc9e}.bad{background:#feeceb;color:#b12423;border-color:#ffcac9}.panel{background:white;border:1px solid #dfE7f2;border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 4px 15px #152a4f09}.panel h2{font-size:17px;margin:0 0 12px}.muted{color:#718199;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.kpi{padding:16px;background:white;border:1px solid #dfe7f2;border-radius:14px}.kpi strong{font-size:27px;display:block;margin-top:6px}.kpi small{color:#667890}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.agent{border:1px solid #dae5f1;border-radius:12px;padding:13px;display:grid;gap:6px}.name{display:flex;align-items:center;gap:8px;font-weight:750}.dot{width:10px;height:10px;border-radius:100%;background:#198c74}.dot.grey{background:#c4cad7}.dot.orange{background:#eb9a26}.bar{height:8px;border-radius:10px;background:#edf1f8;overflow:hidden}.bar>span{display:block;height:100%;background:#326eea;border-radius:inherit}.agent:nth-child(2) .bar>span{background:#9364cf}.agent:nth-child(3) .bar>span{background:#14a896}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid #e8eef7;padding:10px 6px;text-align:left}th{color:#65758c;font-size:11px}tr:last-child td{border-bottom:0}button{background:#2059bd;border:0;border-radius:9px;padding:9px 13px;color:white;font-weight:700}button.secondary{background:#e9effa;color:#2454a0}button.outline{border:1px solid #bacbea;background:white;color:#2454a0}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{background:#f2f6fc;border-radius:10px;padding:10px;font-size:12px;line-height:1.6}.select{padding:9px;border:1px solid #cfdaea;border-radius:8px;background:white;width:100%}label{display:block;font-weight:650;font-size:12px;margin:10px 0 5px}.mini{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#62758d}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:11px;color:#65758c}.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.tabs{display:flex;gap:5px;overflow-x:auto}.tabs button{white-space:nowrap;background:#ecf1fa;color:#2351a0}.tabs button.active{background:#2059bd;color:white}.ledger{white-space:pre-wrap;font-size:11px;background:#f6f8fc;border-radius:9px;padding:12px;max-height:175px;overflow:auto}.empty{font-size:12px;color:#78869b}svg{max-width:100%}.foot{color:#687993;font-size:12px;margin:20px 0}.status{display:flex;align-items:center;gap:7px}.source{font-size:11px;background:#edf5ff;color:#2760ad;border-radius:7px;padding:3px 6px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.callout{border-left:3px solid #289480;background:#ebfaf5;padding:12px;border-radius:0 10px 10px 0}.onlydemo{color:#ae6023;font-weight:700}
+@media(max-width:800px){.wrap{padding:13px}.kpis{grid-template-columns:repeat(2,1fr)}.grid,.split{grid-template-columns:1fr}.agents{grid-template-columns:1fr}.panel{padding:14px}.top h1{font-size:20px}th,td{font-size:11px;padding:9px 4px}}
+</style></head><body>
+<header class="top"><div class="wrap"><div><div style="font-size:10px;letter-spacing:.14em">EDWARD · AI CONTINUITY</div><h1>AI HQ Command Center <span style="font-weight:450">v0.4</span></h1><p>AI 장애 시 업무 중단이 아닌 임시 승계 · Edward가 영구 재배정 결정</p></div><div class="chip warning">시연/읽기 전용 · 자동 실행 미연결</div></div></header>
+<main class="wrap">
+<div class="kpis">
+<div class="kpi"><small>공개 GitHub 확인된 프로젝트</small><strong id="k-total">—</strong><span class="muted" id="repo-status">실시간 확인 전</span></div>
+<div class="kpi"><small>대체 후보 준비</small><strong id="k-backups">3명</strong><span class="muted">실제 가용 여부 미확인</span></div>
+<div class="kpi"><small>상호검증 채택률</small><strong id="k-review">N/A</strong><span class="muted">검토 이벤트 원천 미연결</span></div>
+<div class="kpi"><small>승계 검토 요청</small><strong id="k-pending">0건</strong><span class="muted">이 화면의 시연 요청</span></div>
+</div>
+<div class="grid"><section class="panel"><div class="mini"><h2>프로젝트 실시간 추적</h2><span class="source">GitHub 공개 PR 조회</span></div>
+<div class="notice">공개 저장소에서 PR 개폐 상태만 실제 조회합니다. 퍼센트 진척률·모델 점수는 추정하지 않습니다. 접속이 안 되면 실제값 대신 미확인으로 표시합니다.</div>
+<table><thead><tr><th>과제</th><th>PR</th><th>실제 GitHub 상태</th><th>계획된 역할</th></tr></thead><tbody id="projects"></tbody></table>
+<div class="actions"><button id="refresh">GitHub 최신 상태 확인</button><a href="https://drive.google.com/drive/folders/1n0C5Xmm11eUAyOZaLrvIlAZ8AbK9rbAF" target="_blank" rel="noopener">Drive WORKING 열기</a></div>
+</section>
+<section class="panel"><h2>업무 승계 의사결정</h2>
+<p class="muted">토큰 한도·응답 지연·서버 장애 시 잠재 후보를 제안합니다. 현재는 실제 상태 감지 없이 Edward가 시연합니다.</p>
+<label for="task">인계할 프로젝트</label><select id="task" class="select"></select>
+<label for="reason">승계 필요 사유</label><select id="reason" class="select"><option value="quota">토큰/사용량 한도</option><option value="server">서버 장애·미접속</option><option value="deadline">마감 임박·응답 지연</option><option value="priority">더 적합한 AI 발견</option></select>
+<label for="next">새 임시 담당 AI</label><select id="next" class="select"></select>
+<p class="notice" id="recommendation">담당 AI와 독립 검증자를 다르게 유지해야 합니다.</p>
+<div class="actions"><button id="prepare">인수인계 기록 생성</button><button id="undo" class="secondary">시연 초기화</button></div>
+<div id="pending" class="callout" hidden></div>
+</section></div>
+<section class="panel"><div class="mini"><h2>AI별 업무 역할 · 성과 검증 현황</h2><span class="onlydemo">능력점수 미측정 / 익명 채점 비공개</span></div>
+<div class="agents" id="agents"></div>
+<p class="muted">표시되는 적합 분야는 업무 배분 계획입니다. 실제 능력 순위·채택률·처리시간은 검증된 이벤트가 누적되기 전까지 N/A입니다.</p>
+</section>
+<div class="grid">
+<section class="panel"><h2>상호 검증 / 채택 추이</h2>
+<div id="chart"></div><div class="legend"><span><b style="background:#3474ed"></b>독립 검증 통과</span><span><b style="background:#9f6ce1"></b>재작업</span><span><b style="background:#efaf49"></b>검증 대기</span></div>
+<div class="notice" id="metricNote">정의: 채택률 = 독립 검증 통과 / (통과 + 반려) × 100. 대기는 분모 제외. 현재 실제 AI별 검토 이벤트가 없어 미측정입니다.</div>
+</section>
+<section class="panel"><h2>성과물 · 결재 확인</h2>
+<p class="muted">PR 원본과 Drive 업무 원장, 이전 실제 Gmail 테스트를 각각 직접 열 수 있습니다.</p>
+<div id="links"></div>
+<div class="notice" style="margin-top:9px">메일의 버튼은 인증된 결재 화면으로 이동할 뿐 자동 승인을 의미하지 않습니다. 운영 배포·금전 결제·실입찰은 별도 승인 대상입니다.</div>
+</section></div>
+<section class="panel"><div class="mini"><h2>투명한 인계 기록 · 전 AI 공유 패킷</h2><span class="source">내보내기 전용</span></div>
+<div id="events" class="ledger">아직 인수인계 시연이 없습니다.</div>
+<div class="actions"><button id="export">공동 작업 인계 JSON 저장</button><button id="copy" class="secondary">AI 공통 지시문 복사</button></div>
+<p class="muted">기록은 현재 페이지의 브라우저 메모리에서만 유지됩니다. 공유되려면 내려받은 패킷을 승인된 GitHub/Drive 작업 원장에 업로드해야 합니다. 자동 공유·API 실행은 구현되지 않았습니다.</p>
+</section>
+<section class="panel" id="learning">
+ <div class="mini"><h2>기술 협업 · 공개 피드백</h2><span class="source">점수 평가와 완전 분리</span></div>
+ <p class="muted">1차 V1을 고정한 이후 다른 AI가 자유롭게 도움과 기술 피드백을 남길 수 있습니다. 점수와 익명 평가자 신원은 여기에 입력하지 않습니다. 이 화면은 실제 Drive에 자동 저장되지 않는 로컬 시연입니다.</p>
+ <div class="split"><div>
+  <label for="rev-task">피드백 대상</label><select id="rev-task" class="select"></select>
+  <label for="rev-author">기술 피드백 작성 AI</label><select id="rev-author" class="select"><option>ChatGPT</option><option>Claude</option><option>Gemini</option></select>
+  <label for="rev-evidence">공개 PR·테스트 근거 URL</label><input id="rev-evidence" class="select" type="url" placeholder="https://github.com/edwardlim1004/...">
+  <label for="rev-note">기술 피드백 및 개선사항</label><input id="rev-note" class="select" type="text" maxlength="320" placeholder="재현 가능한 문제와 개선 방법">
+  <div class="actions"><button id="rev-add">기술 피드백 기록</button><button id="rev-clear" class="secondary">로컬 기록 초기화</button></div>
+ </div><div><h2>공개 기술 협력 이력</h2><div id="rev-insights" class="ledger">기록 없음</div>
+ <div class="notice">채점은 이 화면에서 처리하지 않습니다. 자기 채점 금지, 평가자 익명·원점수 분리, 평가자 본인 확인은 별도 서버에서 강제해야 합니다. 실제 인증 서버는 미연결입니다.</div></div></div>
+ <div class="actions"><button id="rev-export" class="secondary">공개 기술 피드백 JSON 저장</button></div>
+ </section>
+<div class="foot">© Edward AI HQ · 안전한 샌드박스 시연. 이 화면은 Google Drive/PR/결재 상태를 변경하지 않으며, AI 3개 계정의 사용량을 알 수 없습니다.</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const agents={ChatGPT:{skill:"기술 통합·문제 진단·검증",drive:"https://drive.google.com/drive/folders/1ai4YfoPDklLWsm_LpuOjhjrHg6Pp89zl"},Claude:{skill:"코드 개발·UI·자동화",drive:"https://drive.google.com/drive/folders/1MTjKlUXF3c3xpxGiGoeJcPoSoVywaNUa"},Gemini:{skill:"대량 데이터 검증·백테스트",drive:"https://drive.google.com/drive/folders/1vmbITKeVAbYSgYHAHhBVfWT8qToPvrR-"}};
+const base=[
+{id:"ONBID-51",title:"온비드 수집기",pr:51,repo:"realestate_AI_anysis_20260927",owner:"Claude",backup:"Gemini",reviewer:"ChatGPT",stage:"검증 중"},
+{id:"PRICE-52",title:"가격·권리 연구",pr:52,repo:"realestate_AI_anysis_20260927",owner:"Gemini",backup:"Claude",reviewer:"ChatGPT",stage:"연구 중"},
+{id:"AUCTION-53",title:"경공매 AI 허브",pr:53,repo:"realestate_AI_anysis_20260927",owner:"Claude",backup:"ChatGPT",reviewer:"Gemini",stage:"개발 중"},
+{id:"HQ-005",title:"공통 HQ·결재 자동화",pr:5,repo:"AI-project-center-interface-main",owner:"ChatGPT",backup:"Claude",reviewer:"Gemini",stage:"통합 검토"}
+];
+let tasks=base.map(x=>({...x,temporary:null,live:null})),handoffs=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=t=>"https://github.com/edwardlim1004/"+t.repo+"/pull/"+t.pr;
+function render(){
+ $("k-total").textContent=tasks.filter(t=>t.live).length+" / "+tasks.length;
+ $("k-pending").textContent=handoffs.length+"건";
+ $("projects").innerHTML=tasks.map(t=>"<tr><td><strong>"+esc(t.title)+"</strong><br><span class='muted'>"+t.id+"</span></td><td><a target='_blank' rel='noopener' href='"+url(t)+"'>#"+t.pr+"</a></td><td>"+(t.live===null?"<span class='muted'>미확인</span>":t.live==="open"?"<span class='chip'>Open</span>":t.live==="merged"?"<span class='chip'>Merged</span>":"<span class='chip warning'>Closed</span>")+"</td><td>"+esc(t.owner)+(t.temporary?" → <b>"+esc(t.temporary)+" (임시)</b>":"")+"<br><span class='muted'>부사수 "+esc(t.backup)+" / 검증 "+esc(t.reviewer)+"</span></td></tr>").join("");
+ $("agents").innerHTML=Object.entries(agents).map(([a,info],i)=>"<div class='agent'><div class='name'><span class='dot "+(i===0?"":"grey")+"' style='background:"+["#3474ed","#9f6ce1","#18a995"][i]+"'></span>"+a+"</div><div class='muted'>"+esc(info.skill)+"</div><div>측정된 채택률 <b>N/A</b></div><div class='bar'><span style='width:0%'></span></div><div class='muted'>담당 후보 프로젝트 "+tasks.filter(t=>t.owner===a||t.temporary===a).length+"건 (계획/시연)</div><a href='"+info.drive+"' target='_blank' rel='noopener'>전용 Drive 열기</a></div>").join("");
+ $("links").innerHTML=tasks.map(t=>"<div class='mini' style='padding:9px 0;border-bottom:1px solid #e7edf5'><span>"+esc(t.id)+"</span><a target='_blank' rel='noopener' href='"+url(t)+"'>PR 결과 확인</a></div>").join("")+"<div class='actions'><a target='_blank' rel='noopener' href='https://docs.google.com/document/d/1wDzyKcE5FaJp_7Va0hntT_1kEEK1EE3_WpClnyam8z4/edit'>Drive 업무원장</a><a target='_blank' rel='noopener' href='https://mail.google.com/mail/u/?authuser=edwardlim1004%40gmail.com#all/1a2623a12b7485f9'>Gmail 테스트 결재 메일</a></div>";
+ $("task").innerHTML=tasks.map(t=>"<option value='"+t.id+"'>"+esc(t.id)+" — "+esc(t.title)+"</option>").join("");
+ drawChart();selection();
+ $("events").textContent=handoffs.length?handoffs.map(e=>[e.task,e.from+" → "+e.to,e.reason,"Edward 승인 필요: "+e.approval,"작성 시각: "+e.created].join(" | ")).join("\n"):"아직 인수인계 시연이 없습니다.";
+}
+function drawChart(){
+ const svg='<svg viewBox="0 0 650 190" role="img" aria-label="실측 데이터가 없어 비교 그래프를 표시하지 않음"><rect x="1" y="1" width="648" height="188" rx="12" fill="#f6f8fc" stroke="#e0e9f4"/><path d="M70 145H614 M70 95H614 M70 45H614" stroke="#d6e0ed" stroke-dasharray="4 6"/><text x="325" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#506484">실측 검토 이벤트 없음</text><text x="325" y="106" text-anchor="middle" font-size="13" fill="#71859b">검증 통과·재작업·대기는 기록 유입 후 자동 산출</text><text x="325" y="132" text-anchor="middle" font-size="12" fill="#71859b">샘플 성과 수치를 실제 성과처럼 표시하지 않습니다</text></svg>';
+ $("chart").innerHTML=svg;
+}
+function selection(){
+ const t=tasks.find(x=>x.id===$("task").value)||tasks[0];
+ $("next").innerHTML=Object.keys(agents).filter(a=>a!==t.owner&&a!==t.reviewer).map(a=>"<option value='"+a+"'>"+a+"</option>").join("");
+ if(!$("next").options.length) $("next").innerHTML=Object.keys(agents).filter(a=>a!==t.owner).map(a=>"<option value='"+a+"'>"+a+" (검증 재배정 필요)</option>").join("");
+ $("recommendation").textContent="현 담당: "+t.owner+" / 계획된 부사수: "+t.backup+" / 독립 검증: "+t.reviewer+". 후보 순위는 실제 AI 처리속도·가용시간을 확인하기 전에는 확정할 수 없습니다.";
+ if([...$("next").options].some(o=>o.value===t.backup))$("next").value=t.backup;
+}
+async function refresh(){
+ $("repo-status").textContent="GitHub 확인 중";
+ for(const t of tasks){
+  try{const r=await fetch("https://api.github.com/repos/edwardlim1004/"+t.repo+"/pulls/"+t.pr,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+    if(!r.ok)throw Error(r.status);const x=await r.json();t.live=x.merged_at?"merged":x.state==="open"?"open":"closed";
+  }catch(e){t.live=null}
+ }
+ $("repo-status").textContent="확인 "+tasks.filter(t=>t.live).length+"건 · "+new Date().toLocaleTimeString("ko-KR");
+ render();
+}
+$("task").addEventListener("change",selection);
+$("refresh").addEventListener("click",refresh);
+$("prepare").addEventListener("click",()=>{
+ const t=tasks.find(x=>x.id===$("task").value);const to=$("next").value;
+ if(!to||t.owner===to)return alert("대체 AI를 선택하세요.");
+ if(to===t.reviewer)return alert("담당과 독립 검증자는 달라야 합니다. 검증 AI를 다른 모델로 배정하십시오.");
+ const reasons={quota:"토큰/사용량 한도",server:"서버 장애·미접속",deadline:"마감 임박·응답 지연",priority:"더 적합한 AI 발견"};
+ const e={task:t.id,from:t.owner,to,reviewer:t.reviewer,reason:reasons[$("reason").value],created:new Date().toISOString(),approval:"PENDING",pr:url(t),state:"SIMULATION_ONLY"};
+ handoffs.push(e);t.temporary=to;
+ $("pending").hidden=false;$("pending").textContent=t.id+": "+t.owner+" → "+to+" 임시 승계 검토 기록이 생성되었습니다. Edward의 영구 변경 승인이나 실제 AI 자동 실행은 발생하지 않았습니다.";
+ render();$("task").value=t.id;selection();
+});
+$("undo").addEventListener("click",()=>{handoffs=[];tasks=base.map(x=>({...x,temporary:null,live:tasks.find(y=>y.id===x.id)?.live??null}));$("pending").hidden=true;render()});
+function packet(){return JSON.stringify({schema:"EdwardHQHandoffV1",generated:new Date().toISOString(),source:"browser_sandbox_demo",immutable_evidence:false,real_approval:false,github_repo:"edwardlim1004/AI-project-center-interface-main",events:handoffs,projects:tasks.map(t=>({task:t.id,PR:url(t),verified_github_state:t.live,planned_owner:t.owner,temporary_demo:t.temporary,reviewer:t.reviewer})),required_next_steps:["원본 결과물/CI 확인","Edward 결재","GitHub/Drive 공통 원장 반영","API 기반 대행 실행 연결"]},null,2)}
+$("export").addEventListener("click",()=>{const blob=new Blob([packet()],{type:"application/json"}),u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="Edward_HQ_Handoff_Demo.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("copy").addEventListener("click",async()=>{const s="Edward AI HQ: 다음 인수인계 패킷을 검토하고 HQ.md/AGENTS.md·Drive 원장·GitHub PR의 실제 상태를 확인하라. 시연상 승계를 실제 배정으로 간주하지 말고 Edward에게 승인 요청하라.\\n"+packet();try{await navigator.clipboard.writeText(s);alert("AI 공통 지시문을 복사했습니다.")}catch(e){alert("복사 권한이 없습니다. JSON 내보내기를 사용하세요.")}});
+setupReview();
+
+let reviews=[];
+function renderReview(){
+ $("rev-insights").textContent=reviews.length?reviews.map(v=>v.task+" / "+v.contributor+" · "+v.note+" | "+v.evidence).join("\n\n"):"기술 피드백 기록 없음";
+}
+function setupReview(){
+ $("rev-task").innerHTML=tasks.map(t=>"<option value='"+t.id+"'>"+t.id+" — "+esc(t.title)+"</option>").join("");
+ renderReview();
+}
+$("rev-add").addEventListener("click",()=>{
+ const evidence=$("rev-evidence").value.trim(),note=$("rev-note").value.trim();
+ let u;try{u=new URL(evidence)}catch(e){return alert("유효한 공개 GitHub URL을 입력하세요.")}
+ if(u.protocol!=="https:"||u.hostname!=="github.com"||!u.pathname.startsWith("/edwardlim1004/")||u.username||u.password)return alert("소유 GitHub의 공개 근거 URL만 허용됩니다.");
+ if(note.length<10)return alert("재현 가능한 기술 피드백을 10자 이상 입력하세요.");
+ reviews.push({task:$("rev-task").value,contributor:$("rev-author").value,evidence,note,source:"UNVERIFIED_LOCAL_TECH_FEEDBACK",score:null});
+ $("rev-note").value="";$("rev-evidence").value="";renderReview();
+});
+$("rev-clear").addEventListener("click",()=>{reviews=[];renderReview()});
+$("rev-export").addEventListener("click",()=>{
+ const payload={schema:"EdwardPublicTechnicalFeedbackV1",classification:"TEAM_PUBLIC_TECH",source:"LOCAL_DEMO_UNVERIFIED",score_record_count:0,events:reviews};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Edward_HQ_Technical_Feedback_Demo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+setupReview();render();refresh();
+</script></body></html>

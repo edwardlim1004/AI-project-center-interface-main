@@ -1,0 +1,32 @@
+name: HQ continuity cross-review UI tests
+on:
+  pull_request:
+    paths:
+      - 'hq/continuity/**'
+      - 'tests/test_hq_continuity.py'
+      - '.github/workflows/hq-continuity-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: HTML safety checks
+        run: python -m unittest discover -s tests -p 'test_hq_continuity.py' -v
+      - name: Inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          t=Path('hq/continuity/index.html').read_text(encoding='utf8')
+          src=re.search(r'<script>(.*?)</script>',t,re.S)
+          assert src, 'script missing'
+          Path('/tmp/hq-dashboard.js').write_text(src.group(1),encoding='utf8')
+          PY
+          node --check /tmp/hq-dashboard.js
