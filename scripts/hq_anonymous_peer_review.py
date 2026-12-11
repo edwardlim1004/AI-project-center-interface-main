@@ -20,12 +20,28 @@ def validate(event):
     reviewer=event["authenticated_reviewer"]
     if author not in AGENTS or reviewer not in AGENTS or author==reviewer:
         raise ValueError("self-review or unknown AI")
-    # A helper involved in producing the result is not an independent scorer.
-    helpers=event.get("helpers",[])
-    if not isinstance(helpers,list) or any(h not in AGENTS for h in helpers):
-        raise ValueError("invalid helper list")
-    if reviewer in helpers:
-        raise ValueError("helper cannot score their contributed deliverable")
+    # Scoring independence applies to the *artifact under evaluation*, not
+    # the whole project. Generic comments/QA do not automatically disqualify.
+    # For an artifact-specific assessment, the trusted adapter must supply its
+    # complete contributor list from verified versioned provenance.
+    contributors=event.get("artifact_contributors")
+    if contributors is not None:
+        if (not isinstance(contributors,list) or not contributors
+                or any(a not in AGENTS for a in contributors)
+                or author not in contributors):
+            raise ValueError("invalid artifact contributor provenance")
+        if event.get("contributor_provenance_verified") is not True:
+            raise ValueError("artifact contributor provenance unverified")
+        if reviewer in contributors:
+            raise ValueError("reviewer contributed to scored artifact")
+    else:
+        # Legacy data without artifact-level provenance is conservatively
+        # restricted: a task-wide helper cannot score the same outcome.
+        helpers=event.get("helpers",[])
+        if not isinstance(helpers,list) or any(h not in AGENTS for h in helpers):
+            raise ValueError("invalid helper list")
+        if reviewer in helpers:
+            raise ValueError("helper cannot score their contributed deliverable")
     if event.get("identity_verified") is not True:
         raise ValueError("reviewer identity not verified by trusted submitter")
     scores=event["scores"]
