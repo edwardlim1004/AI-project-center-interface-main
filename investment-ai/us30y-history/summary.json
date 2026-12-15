@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-12T12:24:02.060630+00:00",
+  "generated_at_utc": "2026-12-15T16:54:27.646980+00:00",
   "series": "US Treasury 30 YR Par Yield",
   "source": {
     "name": "U.S. Treasury daily par yield curve (30 YR), 1990-present fallback",
@@ -17,10 +17,10 @@
     5.8
   ],
   "current": {
-    "date": "2026-12-11",
-    "yield": 5.26,
-    "previous_yield": 5.3,
-    "daily_change_bp": -4.0,
+    "date": "2026-12-14",
+    "yield": 5.24,
+    "previous_yield": 5.26,
+    "daily_change_bp": -2.0,
     "regime": {
       "code": "WATCH",
       "label": "5.00–5.40% 대기구간",
@@ -28,17 +28,17 @@
     },
     "highest_threshold_crossed": null,
     "next_threshold": 5.4,
-    "distance_to_next_bp": 14.0,
+    "distance_to_next_bp": 16.0,
     "below_5pct": false
   },
   "historical_position": {
-    "full_history_percentile": 63.6,
-    "post_2006_percentile": 98.5,
-    "last_20y_percentile": 98.6,
+    "full_history_percentile": 63.3,
+    "post_2006_percentile": 98.2,
+    "last_20y_percentile": 98.3,
     "full_history_min": 0.99,
     "full_history_max": 9.18,
     "recent_20d_min": 5.24,
-    "recent_20d_max": 5.47,
+    "recent_20d_max": 5.46,
     "recent_60d_min": 5.24,
     "recent_60d_max": 5.67
   },
@@ -50,10 +50,10 @@
       "last_event": "2026-11-12",
       "forward": {
         "1m": {
-          "n": 8,
-          "mean_change_bp": -6.9,
-          "median_change_bp": -2.5,
-          "prob_yield_lower_pct": 50.0
+          "n": 9,
+          "mean_change_bp": -8.2,
+          "median_change_bp": -7.0,
+          "prob_yield_lower_pct": 55.6
         },
         "3m": {
           "n": 6,
