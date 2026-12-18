@@ -1,0 +1,94 @@
+name: HQ — deliverable validation and email approval request
+on:
+  pull_request:
+    paths:
+      - 'hq/deliveries/*.json'
+      - 'scripts/validate_delivery.py'
+      - 'scripts/send_delivery_mail.py'
+      - '.github/workflows/hq-delivery-email.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'hq/deliveries/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Syntax check
+        run: |
+          python -m py_compile scripts/validate_delivery.py scripts/send_delivery_mail.py
+          python -m unittest discover -s tests -p 'test_hq_delivery.py' -v
+      - name: Validate existing delivery manifests (offline only)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.validate_delivery import validate
+          files=list(Path("hq/deliveries").glob("*.json"))
+          for p in files:
+              item=validate(json.loads(p.read_text(encoding="utf-8")))
+              assert p.stem==item["task_id"]
+              print("VALID",item["task_id"])
+          print("TOTAL",len(files))
+          PY
+  notify:
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [validate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: hq-mail
+    concurrency:
+      group: hq-delivery-email
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Find *new* manifests only
+        id: changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import os,subprocess
+          b=os.environ["BEFORE"]
+          a=os.environ["AFTER"]
+          # If we cannot safely diff, fail rather than send emails.
+          if b=="0"*40: raise SystemExit("Cannot diff zero base")
+          files=subprocess.check_output(["git","diff","--name-only","--diff-filter=A",b,a,"--","hq/deliveries"],text=True).splitlines()
+          items=[p for p in files if p.startswith("hq/deliveries/") and p.endswith(".json")]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as o:
+              o.write("files="+",".join(items)+"\n")
+              o.write("count="+str(len(items))+"\n")
+          print("New delivery manifests:",len(items))
+          PY
+      - name: Send verified approval request to owner
+        if: ${{ steps.changed.outputs.count != '0' }}
+        env:
+          HQ_NOTIFY_TO: ${{ secrets.HQ_NOTIFY_TO }}
+          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          DELIVERY_FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          python - <<'PY'
+          import os
+          from scripts.send_delivery_mail import main
+          files=os.environ["DELIVERY_FILES"].split(",")
+          main(files)
+          PY
