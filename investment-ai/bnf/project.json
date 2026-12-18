@@ -1,0 +1,26 @@
+{
+  "id": "INV-BNF-001",
+  "name": "BNF Quant Lab",
+  "status": "research",
+  "version": "0.1.0",
+  "entry": "investment-ai/bnf/",
+  "registeredOn": "2026-12-16",
+  "scope": "single-symbol offline backtest",
+  "liveData": false,
+  "autoTrading": false,
+  "approvalRequiredForDeployment": true,
+  "models": [
+    {
+      "id": "bnf-v1",
+      "status": "prototype"
+    },
+    {
+      "id": "bnf-v2",
+      "status": "planned"
+    },
+    {
+      "id": "bnf-v3",
+      "status": "planned"
+    }
+  ]
+}
