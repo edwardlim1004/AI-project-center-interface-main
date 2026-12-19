@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNF Quant Lab | AI HQ</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0c1220;color:#eef3ff;font:15px/1.65 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px}a{color:#92baff}h1{line-height:1.2}section{background:#141d31;border:1px solid #2a3856;border-radius:12px;padding:18px;margin:16px 0}small,.muted{color:#a9b5ca}label{display:block}input,button{font:inherit;padding:8px;border:1px solid #53617d;border-radius:6px;background:#101827;color:inherit;max-width:100%;box-sizing:border-box}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #92baff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.kpi{background:#0c1220;padding:12px;border-radius:8px}.kpi b{display:block;font-size:22px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid #2a3856;text-align:left}svg{width:100%;height:auto}#status{white-space:pre-wrap}.badge{color:#ffd08a}input[type=number]{width:100%}
+</style></head><body><main><a href="../../">AI HQ</a> / <a href="../">Investment AI</a>
+<h1>BNF Quant Lab</h1><p class="badge">INV-BNF-001 · 연구 / 모의검증 전용 · 실거래 미연동</p>
+<p>25일 이격률 기반 평균회귀 가설을 검증합니다. 아래 수치는 사용자 입력 데이터로 계산하며, 실제 투자 추천이나 BNF의 공식 매매 규칙이 아닙니다.</p>
+<section><h2>1. 데이터 및 설정</h2><p>단일 종목의 일별 수정주가 CSV (date,open,close), 날짜 오름차순. 배당/분할 조정 기준이 일관된 자료를 사용하세요. 파일은 브라우저에서만 읽고 전송하지 않습니다.</p>
+<label>CSV 파일 <input id="file" type="file" accept=".csv,text/csv"></label><p><button id="demo">가상 데이터 시연</button> <button id="run">선택한 파일 분석</button></p>
+<div class="grid">
+<label>이동평균 기간<input id="period" type="number" value="25" min="2" max="250"></label>
+<label>진입 이격률 (%)<input id="threshold" type="number" value="-20" step="0.5"></label>
+<label>익절 신호 (%)<input id="take" type="number" value="3" step="0.5"></label>
+<label>손절 신호 (%)<input id="stop" type="number" value="3" step="0.5"></label>
+<label>보유기간 신호 (일)<input id="hold" type="number" value="5" min="1"></label>
+<label>왕복비용 (%)<input id="cost" type="number" value="0.2" step="0.05"></label>
+</div><p id="status" role="status">데이터 미입력 — 실제 신호 없음</p></section>
+<section><h2>2. 검증 결과</h2><div class="grid" id="metrics"></div><p class="muted">종가 신호 → 다음 거래일 시가 체결 가정. 갭·유동성·거래정지로 실제 손실이 손절 신호보다 커질 수 있습니다. 비용은 진입원금 대비 고정 왕복 비용, 단일 포지션 전액 재투자 가정입니다. MDD는 일별 종가 평가 기준이며 미청산 포함입니다.</p><svg id="chart" viewBox="0 0 800 220" role="img" aria-label="이격률 차트"></svg><div class="scroll"><table><thead><tr><th>신호일</th><th>진입일</th><th>청산일</th><th>순수익률</th><th>사유</th></tr></thead><tbody id="trades"></tbody></table></div></section>
+<section><h2>3. 연구 로드맵 / 승인 게이트</h2><p>V1 고정 이격률 단일종목 분석: 구현. V2 시장국면·업종·유동성·백분위수: 미구현. V3 반등 확률 모델: 미구현. KRX 자동수집, 생존편향 없는 종목군, walk-forward, 위기 제외 성과, 실제 거래비용 검증 및 3AI 독립 검토를 통과하기 전에는 연구 상태 유지.</p><p>자동 주문·API 키·투자 승인·백그라운드 실행 없음.</p></section>
+</main><script type="module" src="./app.mjs"></script></body></html>
