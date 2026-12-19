@@ -1,0 +1,31 @@
+{
+  "id": "EDU-DRAM-001",
+  "name": "DRAM Learning Lab",
+  "status": "research",
+  "registeredOn": "2026-12-16",
+  "version": "0.1.0",
+  "scope": "Private study workflow, public metadata only",
+  "curriculum": [
+    "fundamentals",
+    "organization",
+    "signaling",
+    "commands",
+    "timing",
+    "training",
+    "power",
+    "reliability",
+    "comparison",
+    "practice"
+  ],
+  "sourceAccess": "private",
+  "manuscriptStatus": "in_progress",
+  "publicManuscript": false,
+  "publicSourceFiles": false,
+  "completionCriteria": [
+    "source section and printed-page references checked",
+    "worked examples and exercises",
+    "independent accuracy review",
+    "rights and confidentiality check"
+  ],
+  "deploymentRequiresApproval": true
+}
