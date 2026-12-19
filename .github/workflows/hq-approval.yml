@@ -1,0 +1,32 @@
+name: HQ owner approval decision
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+jobs:
+  record:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == 'edwardlim1004' &&
+      startsWith(github.event.comment.body, '/hq ') &&
+      github.repository == 'edwardlim1004/AI-project-center-interface-main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: hq-decision-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify Edward identity, task ID and exact commit SHA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/hq_approve.py
