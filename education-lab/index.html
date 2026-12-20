@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edward 교육 콘텐츠 연구실</title><link rel="stylesheet" href="style.css"></head>
+<body><header><small>EDWARD AI HQ · EDUCATION LAB</small><h1>교육 콘텐츠 연구실</h1><p>강의 초안과 확인 퀴즈를 만들고 파일로 저장합니다.</p></header>
+<main><section><h2>1. 강의 편집</h2><label>제목<input id="title"></label><label>핵심 설명<textarea id="summary" rows="3"></textarea></label><label>본문<textarea id="body" rows="6"></textarea></label><label>참고 자료 URL<input id="source" type="url"></label>
+<h3>확인 문제</h3><div id="questions"></div><button id="add">문제 추가</button></section>
+<section><h2>2. 미리보기</h2><div id="preview"></div><p id="status" role="status"></p><div class="actions"><button id="html">학습 HTML 저장</button><button id="json">편집 JSON 저장</button><button id="copy">문서용 텍스트 복사</button><label class="button">JSON 불러오기<input id="import" type="file" accept=".json,application/json" hidden></label></div>
+<p>복사한 텍스트는 Google 문서에 붙여 넣을 수 있습니다. 파일 저장은 기기에서 이루어집니다. 이 화면은 Drive에 자동 저장하지 않습니다.</p>
+<a href="https://drive.google.com/drive/u/0/" target="_blank" rel="noopener">Google Drive 열기</a></section></main>
+<footer>공개 전 기술 정확성과 자료 이용 권리를 검토하세요. API 호출·결제 기능은 없습니다.</footer>
+<script src="app.js"></script></body></html>
