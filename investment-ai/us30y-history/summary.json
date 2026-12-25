@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T03:33:40.747986+00:00",
+  "generated_at_utc": "2026-12-25T03:16:15.490558+00:00",
   "series": "US Treasury 30 YR Par Yield",
   "source": {
     "name": "U.S. Treasury daily par yield curve (30 YR), 1990-present fallback",
@@ -17,9 +17,9 @@
     5.8
   ],
   "current": {
-    "date": "2026-12-23",
-    "yield": 5.42,
-    "previous_yield": 5.41,
+    "date": "2026-12-24",
+    "yield": 5.43,
+    "previous_yield": 5.42,
     "daily_change_bp": 1.0,
     "regime": {
       "code": "L1",
@@ -28,17 +28,17 @@
     },
     "highest_threshold_crossed": 5.4,
     "next_threshold": 5.55,
-    "distance_to_next_bp": 13.0,
+    "distance_to_next_bp": 12.0,
     "below_5pct": false
   },
   "historical_position": {
-    "full_history_percentile": 65.7,
-    "post_2006_percentile": 99.6,
+    "full_history_percentile": 65.8,
+    "post_2006_percentile": 99.7,
     "last_20y_percentile": 99.6,
     "full_history_min": 0.99,
     "full_history_max": 9.18,
     "recent_20d_min": 5.24,
-    "recent_20d_max": 5.42,
+    "recent_20d_max": 5.43,
     "recent_60d_min": 5.24,
     "recent_60d_max": 5.67
   },
@@ -56,10 +56,10 @@
           "prob_yield_lower_pct": 55.6
         },
         "3m": {
-          "n": 6,
-          "mean_change_bp": 17.3,
-          "median_change_bp": 15.0,
-          "prob_yield_lower_pct": 16.7
+          "n": 7,
+          "mean_change_bp": 15.3,
+          "median_change_bp": 10.0,
+          "prob_yield_lower_pct": 14.3
         },
         "6m": {
           "n": 4,
